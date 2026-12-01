@@ -10,3 +10,7 @@ venv/
 # Python 缓存
 __pycache__/
 *.pyc
+.env
+
+# 实验文件（里面有明文 key，不提交）
+lab.py
