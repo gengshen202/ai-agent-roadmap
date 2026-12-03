@@ -1,7 +1,7 @@
 from openai import OpenAI
 import config
 
-client = OpenAI(api_key=config.API_KEY, base_url=config.BASE_URL)
+client = OpenAI(api_key=config.API_KEY, base_url=config.BASE_URL,timeout=30)
 
 def chat_stream(messages):
     stream = client.chat.completions.create(

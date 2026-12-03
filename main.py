@@ -11,9 +11,11 @@ while True:
 
     print("AI：", end="", flush=True)
     answer = ""
-    for piece in chat_stream(messages):
-        answer += piece
-        print(piece, end="", flush=True)
-    print()
+    try:
+        for piece in chat_stream(messages):
+            answer += piece
+            print(piece, end="", flush=True)
+    except Exception as e:
+        print("\n出错了",e)
 
     messages.append({"role": "assistant", "content": answer})

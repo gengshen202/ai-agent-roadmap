@@ -8,6 +8,7 @@ headers = {
 }
 
 all_names = []
+all_scores = []
 
 for start in range(0, 250, 25):
     url = f"https://movie.douban.com/top250?start={start}"
@@ -16,16 +17,16 @@ for start in range(0, 250, 25):
 
     for item in soup.select("ol.grid_view div.item"):
         all_names.append(item.select_one("span.title").get_text(strip=True))
+        all_scores.append(item.select_one("span.rating_num").get_text(strip=True))
 
     print(f"start={start} 抓完，累计 {len(all_names)} 条")
     time.sleep(1)
 
+with open("top250.csv", "w", newline="", encoding="utf-8-sig") as f:
+    writer = csv.writer(f)
+    writer.writerow(["排名", "片名", "评分"])
+    for i, (name, score) in enumerate(zip(all_names, all_scores), 1):
+        writer.writerow([i, name, score])
+
 print("总数：", len(all_names))
-
-with open("top250.csv","w",newline="",encoding="utf-8")as f:
-    writer=csv.writer(f)
-    writer.writerow(["排名","片名"])
-    for i,name in enumerate(all_names,1):
-        writer.writerow([i,name])
-
 print("ok")

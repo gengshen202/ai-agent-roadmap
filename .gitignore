@@ -14,3 +14,7 @@ __pycache__/
 
 # 实验文件（里面有明文 key，不提交）
 lab.py
+demo.py
+
+# 数据库文件（二进制，可由 top250.csv 重新生成）
+*.db
