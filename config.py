@@ -9,4 +9,4 @@ with open(".env", "r", encoding="utf-8") as f:
 
 API_KEY = os.getenv("DEEPSEEK_API_KEY")
 BASE_URL = "https://api.deepseek.com"
-MODEL = "deepseek-flash"
+MODEL = "depseek-flash"

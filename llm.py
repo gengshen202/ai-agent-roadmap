@@ -15,3 +15,11 @@ def chat_stream(messages):
         piece = chunk.choices[0].delta.content
         if piece:
             yield piece
+
+def chat(messages):
+    r=client.chat.completions.create(
+        model=config.MODEL,
+        messages=messages,
+
+    )
+    return r.choices[0].message.content
