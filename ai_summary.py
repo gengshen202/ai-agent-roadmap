@@ -16,6 +16,11 @@ print(rows[0])
 from llm import chat
 results= []
 
+for row in rows:
+    prompt = f"用一句话介绍电影{row['片名']}.导演：{row['导演']},{row['年代']}年上映,类型{row['类型']},不超过四十字"
+    answer = chat([{"role": "user", "content": prompt}])
+    results.append((row, answer))
+    print(row['片名'], "", answer)
 
 
 with open ("top250_with_summary.csv","w",encoding="utf-8-sig",newline="")as f:
@@ -27,8 +32,3 @@ with open ("top250_with_summary.csv","w",encoding="utf-8-sig",newline="")as f:
         # print("write 的类型是:", type(write), "值是:", write)
         write.writerow([row["排名"],row["片名"],row["导演"],row["年代"],row["类型"],answer])
 
-        for row in rows:
-            prompt = f"用一句话介绍电影{row['片名']}.导演：{row['导演']},{row['年代']}年上映,类型{row['类型']},不超过四十字"
-            answer = chat([{"role": "user", "content": prompt}])
-            results.append((row, answer))
-            print(row['片名'], "", answer)
