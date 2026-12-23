@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>豆瓣 Top250</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>{{site_title}}</h1>
+    <form action="/" method="get">
+    <input type="text" name="q" placeholder="搜索片名">
+    <button type="submit">搜索</button>
+</form>
+    <ul>
+        {% for m in movies %}
+
+        <li><a href="/movie/{{ m['排名'] }}">{{ m["片名"] }}</a> - {{ m["评分"] }} — {{ m["摘要"] }}</li>
+        {% endfor %}
+
+    </ul>
+</body>
+</html>
