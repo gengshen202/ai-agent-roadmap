@@ -3,6 +3,7 @@ from fastapi.templating import Jinja2Templates
 import csv
 from fastapi.staticfiles import StaticFiles
 import config
+
 app=FastAPI()
 app.mount("/static",StaticFiles(directory="static"),name="static")
 templates=Jinja2Templates(directory="templates")
